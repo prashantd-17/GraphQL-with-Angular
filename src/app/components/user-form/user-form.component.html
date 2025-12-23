@@ -1,0 +1,103 @@
+  <div class="card mb-4 userForm">
+    <div class="card-body">
+      <h5 class="card-title text-center" *ngIf="selectedUser">Edit User</h5>
+      <h5 class="card-title text-center" *ngIf="!selectedUser">Add User</h5>
+      <form [formGroup]="userForm" (ngSubmit)="submit()">
+        <div class="row g-3 d-flex flex-column">
+          <div class="col-md-5 w-auto">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Name"
+              formControlName="name"
+              [class.is-invalid]="
+                userForm.get('name')?.invalid &&
+                (userForm.get('name')?.touched || userForm.get('name')?.dirty)
+              "
+              [class.is-valid]="
+                userForm.get('name')?.valid
+              "
+            />
+          </div>
+
+          <div class="col-md-5 w-auto">
+            <input
+              type="email"
+              class="form-control"
+              placeholder="Email"
+              formControlName="email"
+              [class.is-invalid]="
+                userForm.get('email')?.invalid &&
+                (userForm.get('email')?.touched || userForm.get('age')?.dirty)"
+              [class.is-valid]="
+                userForm.get('email')?.valid"
+            />
+          </div>
+
+          <div class="col-md-5 w-auto">
+            <input  
+              type="number"
+              class="form-control"
+              placeholder="Age"
+              formControlName="age"
+              [class.is-invalid]="
+                userForm.get('age')?.invalid &&
+                (userForm.get('age')?.touched || userForm.get('age')?.dirty)"
+              [class.is-valid]="
+                userForm.get('age')?.valid"
+            />
+          </div>
+
+          <div class="col-md-5 w-auto">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Gender"
+              formControlName="gender"     
+               [class.is-invalid]="
+                userForm.get('gender')?.invalid &&
+                (userForm.get('gender')?.touched || userForm.get('gender')?.dirty)"
+              [class.is-valid]="
+                userForm.get('gender')?.valid"       
+              />
+          </div>
+
+          <div class="col-md-5 w-auto">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Mobile Number"
+              formControlName="mobileNumber"
+               [class.is-invalid]="
+                userForm.get('mobileNumber')?.invalid &&
+                (userForm.get('mobileNumber')?.touched || userForm.get('mobileNumber')?.dirty)"
+              [class.is-valid]="
+                userForm.get('mobileNumber')?.valid"
+            />
+          </div>
+
+          <div class="col-md-2 d-grid w-auto">
+             <button class="btn btn-primary" click="showForm.set(false)" *ngIf="!isEditMode" type="submit">
+            Add
+          </button>
+
+            <button 
+              class="btn btn-success mb-2"
+              click="showForm.set(false)"
+              *ngIf="isEditMode"
+              type="submit"
+            >
+              Update
+            </button>
+
+            <button *ngIf="isEditMode"
+              class="btn btn-secondary"
+              (click)="cancel()"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>

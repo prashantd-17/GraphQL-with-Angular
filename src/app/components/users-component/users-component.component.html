@@ -1,0 +1,182 @@
+<div class="card">
+  <div class="card-body">
+
+    <div class="d-flex justify-content-between mb-3">
+      <button class="btn btn-primary" (click)="addUser()">
+        Add User
+      </button>
+    </div>
+
+    <table class="table table-bordered table-hover">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Mobile</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody *ngIf="users$ | async as result">
+
+        <!-- Loading -->
+        <tr *ngIf="result.loading">
+          <td colspan="7" class="text-center">
+            Loading users...
+          </td>
+        </tr>
+
+        <!-- Error -->
+        <tr *ngIf="result.error">
+          <td colspan="7" class="text-danger text-center">
+            Failed to load users
+          </td>
+        </tr>
+
+        <!-- Data -->
+        <tr *ngFor="let edge of result.data?.users?.edges; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ edge.node.name }}</td>
+          <td>{{ edge.node.email }}</td>
+          <td>{{ edge.node.age }}</td>
+          <td>{{ edge.node.gender }}</td>
+          <td>{{ edge.node.mobileNo }}</td>
+          <td>
+            <button
+              class="btn btn-sm btn-warning me-2"
+              (click)="editUser(edge.node.id)">
+              <i class="bi bi-pencil-square"></i>
+            </button>
+            <button
+              class="btn btn-sm btn-danger"
+              (click)="deleteUser(edge.node.id)">
+              <i class="bi bi-trash3"></i>
+            </button>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <!-- Pagination -->
+   <div
+  class="d-flex justify-content-center align-items-center gap-2 mt-3"
+  *ngIf="users$ | async as result"
+>
+
+  <!-- Previous -->
+  <button
+    class="btn btn-outline-secondary"
+    [disabled]="currentPage === 1"
+    (click)="previousPage()"
+  >
+    Previous
+  </button>
+
+  <!-- Page Numbers -->
+  <button
+    *ngFor="let p of pageCursors; let i = index"
+    class="btn"
+    [class.btn-primary]="currentPage === i + 1"
+    [class.btn-outline-primary]="currentPage !== i + 1"
+    (click)="goToPage(i + 1)"
+  >
+    {{ i + 1 }}
+  </button>
+
+  <!-- Next -->
+  <button
+    class="btn btn-outline-secondary"
+    [disabled]="!result.data.users.pageInfo.hasNextPage"
+    (click)="nextPage(result)"
+  >
+    Next
+  </button>
+
+</div>
+
+
+  </div>
+</div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- <div class="card" *ngIf="!showForm()">
+    <div class="card-body">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <button class="btn btn-primary" (click)="addUser()">Add User <i class="bi bi-plus-lg"></i></button>
+      </div>
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr class="table-header">
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Mobile Number</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody *ngIf="users$ | async as result">
+          <tr *ngFor="let user of result.data.users; let i = index" class="table-data">
+            <td>{{ i + 1 }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.age }}</td>
+            <td>{{ user.gender }}</td>
+            <td>{{ user.mobileNo }}</td>
+            <td>
+              <button
+                class="btn btn-sm btn-warning me-2"
+                (click)="editUser(user.id)"
+              >
+                <i class="bi bi-pencil-square"></i>
+              </button>
+
+              <button
+                class="btn btn-sm btn-danger"
+                (click)="deleteUser(user.id)"
+              >
+                <i class="bi bi-trash3"></i>
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="result.data.users.length === 0">
+            <td colspan="4" class="text-center text-muted">
+              No users found
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div> -->
+
+
+<!-- <div class="loader-container" >
+  <div class="spinner"></div>
+</div> -->
+
